@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080910">
+  <title>ZERX GAME — العب بلا حدود</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZERX <b>GAME</b></span></a>
+    <nav><a href="#library">المكتبة</a><a href="#about">عن الموقع</a></nav>
+    <div class="top-actions">
+      <button id="loginOpen" class="btn btn-ghost">دخول / حساب</button>
+      <button id="adminOpen" class="btn btn-primary hidden">لوحة التحكم</button>
+      <button id="logoutBtn" class="btn btn-ghost hidden">خروج</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR NEXT LEVEL STARTS HERE</div>
+        <h1>عالم الألعاب<br><span>بلا حدود.</span></h1>
+        <p>اكتشف ألعابك المفضلة في مكان واحد. اختر لعبتك، افتحها، وابدأ التحدي.</p>
+        <a class="btn btn-primary hero-btn" href="#library">استكشف الألعاب <span>←</span></a>
+        <div class="hero-stats"><div><strong id="gameCount">0</strong><small>لعبة متاحة</small></div><i></i><div><strong>24/7</strong><small>وقت اللعب</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-card"><div class="hero-card-top"><span>ZERX / SYSTEM</span><span class="online">● ONLINE</span></div><div class="hero-z">Z</div><div class="hero-card-bottom"><span>READY PLAYER?</span><span>01 — ∞</span></div></div>
+        <div class="float-tag tag-one">LEVEL UP <b>↗</b></div><div class="float-tag tag-two">GAME ON <b>✦</b></div>
+      </div>
+    </section>
+
+    <section id="library" class="library section-wrap">
+      <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>مكتبة الألعاب</h2><p>اختار لعبتك الجاية.</p></div><div class="library-tools"><input id="searchInput" type="search" placeholder="ابحث عن لعبة..."><select id="categoryFilter"><option value="">كل التصنيفات</option></select></div></div>
+      <div class="filter-row"><button class="filter active" data-type="">الكل</button><button class="filter" data-type="web">ألعاب ويب</button><button class="filter" data-type="pc">كمبيوتر</button><button class="filter" data-type="android">أندرويد</button><button class="filter" data-favorites="true">المفضلة ♡</button></div>
+      <div id="gamesGrid" class="games-grid"><div class="empty-state">جاري تحميل الألعاب...</div></div>
+    </section>
+
+    <section id="about" class="founders section-wrap"><div class="founder-line"></div><div class="eyebrow">THE FOUNDERS</div><h2>SOLY <span>×</span> YAMEN</h2><p>صُنع بشغف اللاعبين، لكل اللاعبين.</p><div class="founder-foot"><span>ZERX GAME</span><span>EST. 2026</span></div></section>
+  </main>
+  <footer><span>© 2026 ZERX GAME</span><span>PLAY DIFFERENT.</span></footer>
+
+  <div id="authModal" class="modal hidden"><div class="modal-card"><button class="close" data-close="authModal">×</button><div class="eyebrow">PLAYER ACCOUNT</div><h3 id="authTitle">أهلاً بعودتك</h3><p id="authHint">سجّل الدخول لحفظ ألعابك المفضلة.</p><form id="authForm"><input id="authEmail" type="email" placeholder="البريد الإلكتروني" required><input id="authPassword" type="password" placeholder="كلمة المرور" required minlength="6"><button id="authSubmit" class="btn btn-primary full">تسجيل الدخول</button></form><button id="authToggle" class="text-button">ليس لديك حساب؟ أنشئ حساباً</button><div id="authMessage" class="message"></div></div></div>
+
+  <div id="adminModal" class="modal hidden"><div class="modal-card admin-card"><button class="close" data-close="adminModal">×</button><div class="eyebrow">ADMIN CONTROL</div><h3>إدارة الألعاب</h3><form id="gameForm" class="admin-form"><input id="gameName" placeholder="اسم اللعبة" required><input id="gameCategory" placeholder="التصنيف (مثلاً Action)" required><select id="gameType"><option value="web">ويب</option><option value="pc">كمبيوتر</option><option value="android">أندرويد</option></select><input id="gameLink" type="url" placeholder="رابط اللعبة (https://...)"><input id="gameCover" type="url" placeholder="رابط صورة الغلاف"><input id="gameBg" type="url" placeholder="رابط صورة الخلفية (اختياري)"><textarea id="gameDescription" placeholder="وصف اللعبة"></textarea><label class="check"><input id="gameFeatured" type="checkbox"> لعبة مميزة</label><button class="btn btn-primary full" type="submit">إضافة اللعبة</button></form><div id="adminMessage" class="message"></div><div id="adminList" class="admin-list"></div></div></div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
